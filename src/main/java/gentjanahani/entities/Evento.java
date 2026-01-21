@@ -3,6 +3,8 @@ package gentjanahani.entities;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 
@@ -35,6 +37,11 @@ public class Evento {
     @ManyToOne
     @JoinColumn(name = "location_id", nullable = false)
     private Location location;
+
+    //collegamento con persona
+    @OneToMany(mappedBy = "evento")
+    private List<Partecipazione> partecipazioni = new ArrayList<>();
+
 
     //COSTRUTTORE VUOTO OBBLIGATORIO PER TUTTE LE ENTITIES!
 
@@ -99,6 +106,14 @@ public class Evento {
         this.numeroMaxPartecipanti = numeroMaxPartecipanti;
     }
 
+    public List<Partecipazione> getPartecipazioni() {
+        return partecipazioni;
+    }
+
+    public void setPartecipazioni(List<Partecipazione> partecipazioni) {
+        this.partecipazioni = partecipazioni;
+    }
+
     public void setLocation(Location location) {
         this.location = location;
     }
@@ -114,6 +129,8 @@ public class Evento {
                 ", descrizione='" + descrizione + '\'' +
                 ", tipoEvento=" + tipoEvento +
                 ", numeroMaxPartecipanti=" + numeroMaxPartecipanti +
+                ", location=" + location +
+                ", partecipazioni=" + partecipazioni +
                 '}';
     }
 }

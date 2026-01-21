@@ -2,9 +2,9 @@ package gentjanahani;
 
 import gentjanahani.dao.EventoDAO;
 import gentjanahani.dao.LocationDAO;
-import gentjanahani.entities.Evento;
-import gentjanahani.entities.EventoType;
-import gentjanahani.entities.Location;
+import gentjanahani.dao.PartecipazioneDAO;
+import gentjanahani.dao.PersonaDAO;
+import gentjanahani.entities.*;
 import gentjanahani.exceptions.NotFoundException;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
@@ -20,6 +20,15 @@ public class Application {
     public static void main(String[] args) {
         // Oggetto speciale che gestisce tutte le interazioni con il DB
         EntityManager entityManager = emf.createEntityManager();
+        //PERSONE
+        PersonaDAO persona=new PersonaDAO(entityManager);
+        Persona mario=new Persona("Mario", "Rossi", "mario@rossi.it", LocalDate.of(1995,7,12), GenderType.M);
+        Persona sara=new Persona("Sara", "Tommasi", "sara@tommasi.com", LocalDate.of(1993, 10,18), GenderType.F);
+       
+        //PARTECIPAZIONI
+        PartecipazioneDAO partecipation=new PartecipazioneDAO(entityManager);
+        Partecipazione Rossi=new Partecipazione()
+        //EVENTI
         EventoDAO evento = new EventoDAO(entityManager);
 
         Evento matrimonio = new Evento("Matrimonio Rossi", LocalDate.of(2026, 6, 20), "Centro tavola con rose giralosi, cristalleri Palazzo", EventoType.PRIVATO, 150);
@@ -35,10 +44,12 @@ public class Application {
 
 //RECUPERO LOCATION DAL DB
         Location RistoranteFromDb = location.getById(
-                UUID.fromString("db5fc2d1-15c4-4ef0-b765-a0597812fc19"));
+                "db5fc2d1-15c4-4ef0-b765-a0597812fc19");
         Location VillaFromDb = location.getById(
-                UUID.fromString("f48b70ac-7e1b-4325-9cc2-09d404c0affa")
+                "f48b70ac-7e1b-4325-9cc2-09d404c0affa"
         );
+        System.out.println(RistoranteFromDb);
+        System.out.println(VillaFromDb);
 //        location.saveLocation(Villa);
 //        location.saveLocation(Ristorante);
 //        matrimonio.setLocation(RistoranteFromDb);

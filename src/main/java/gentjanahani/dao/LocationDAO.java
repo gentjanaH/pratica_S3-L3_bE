@@ -37,9 +37,9 @@ public class LocationDAO {
                 + " è stata salvata correttamente.");
     }
 
-    public Location getById(UUID idLocation) {
-        Location found = entityManager.find(Location.class, idLocation);
-        if (found == null) throw new NotFoundException(idLocation.toString());
+    public Location getById(String idLocation) {
+        Location found = entityManager.find(Location.class, UUID.fromString(idLocation));
+        if (found == null) throw new NotFoundException(idLocation);
         return found;
     }
 
