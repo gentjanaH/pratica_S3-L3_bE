@@ -42,16 +42,16 @@ public class Application {
 //        location.saveLocation(Villa);
 //        location.saveLocation(Ristorante);
 //        matrimonio.setLocation(RistoranteFromDb);
-        compleanno.setLocation(VillaFromDb);
-        cenaAziendale.setLocation(VillaFromDb);
-        pasqua.setLocation(RistoranteFromDb);
-        natale.setLocation(RistoranteFromDb);
+//        compleanno.setLocation(VillaFromDb);
+//        cenaAziendale.setLocation(VillaFromDb);
+//        pasqua.setLocation(RistoranteFromDb);
+//        natale.setLocation(RistoranteFromDb);
 //------------------------------------SAVE--------------------------
 //        evento.save(matrimonio);
-        evento.save(compleanno);
-        evento.save(cenaAziendale);
-        evento.save(pasqua);
-        evento.save(natale);
+//        evento.save(compleanno);
+//        evento.save(cenaAziendale);
+//        evento.save(pasqua);
+//        evento.save(natale);
 
         //----------------------GET BY ID-------------------
 
