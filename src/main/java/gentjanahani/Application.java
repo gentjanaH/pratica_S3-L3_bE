@@ -24,7 +24,7 @@ public class Application {
         PersonaDAO persona=new PersonaDAO(entityManager);
         Persona mario=new Persona("Mario", "Rossi", "mario@rossi.it", LocalDate.of(1995,7,12), GenderType.M);
         Persona sara=new Persona("Sara", "Tommasi", "sara@tommasi.com", LocalDate.of(1993, 10,18), GenderType.F);
-       
+
         //PARTECIPAZIONI
         PartecipazioneDAO partecipation=new PartecipazioneDAO(entityManager);
         Partecipazione Rossi=new Partecipazione()
